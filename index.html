@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Show Ranking 1 - Kelas 1 & 2 SD</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka (ceria untuk anak SD) & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome untuk Ikon Game -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at top, #1e3a8a, #0f172a);
+            min-height: 100vh;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        .font-game {
+            font-family: 'Fredoka', sans-serif;
+        }
+        /* Animasi Kartu & Tombol Game */
+        .game-card {
+            background: linear-gradient(145deg, #ffffff, #f8fafc);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 0 6px #fbbf24;
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .btn-3d {
+            transition: all 0.15s ease;
+            box-shadow: 0 5px 0 rgba(0, 0, 0, 0.3);
+        }
+        .btn-3d:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.3);
+        }
+        .pulse-warning {
+            animation: pulseRed 0.6s infinite alternate;
+        }
+        @keyframes pulseRed {
+            from { transform: scale(1); box-shadow: 0 0 10px #ef4444; }
+            to { transform: scale(1.08); box-shadow: 0 0 25px #ef4444; }
+        }
+        /* Animasi hover kartu pilihan */
+        .deck-card {
+            transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .deck-card:hover {
+            transform: translateY(-6px) scale(1.02);
+        }
+        .deck-card:active {
+            transform: translateY(0) scale(0.98);
+        }
+    </style>
+</head>
+<body class="flex flex-col justify-between p-3 sm:p-6">
+
+    <!-- HEADER GAME SHOW -->
+    <header class="max-w-6xl w-full mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 mb-4">
+        <div class="flex items-center gap-3 cursor-pointer" onclick="openDeckSelector()" title="Kembali ke Daftar Kartu Soal">
+            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-tr from-amber-400 to-yellow-300 text-slate-900 flex items-center justify-center text-2xl sm:text-3xl font-bold shadow-lg border-2 border-white">
+                <i class="fa-solid fa-trophy"></i>
+            </div>
+            <div>
+                <h1 class="font-game text-2xl sm:text-4xl font-bold tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 via-amber-200 to-yellow-400 drop-shadow">
+                    RANKING 1 JUNIOR
+                </h1>
+                <p class="text-xs sm:text-sm text-blue-200 font-medium">Kelas 1 & 2 SD • Semester 1 (PAI, P2, MTK, B. Indo)</p>
+            </div>
+        </div>
+
+        <!-- TOMBOL AKSES DAFTAR KARTU SOAL -->
+        <div class="flex items-center gap-2 sm:gap-3">
+            <div id="activeDeckPill" class="hidden md:flex items-center gap-2 bg-slate-800/90 border border-slate-700 px-3.5 py-2 rounded-2xl text-xs font-semibold text-blue-200">
+                <i class="fa-solid fa-layer-group text-amber-400"></i>
+                <span id="headerActiveDeckName">Kartu #01 — Paket Awal</span>
+            </div>
+            <button onclick="toggleDeckSelector()" id="btnDeckMenu" class="btn-3d bg-gradient-to-r from-amber-400 to-yellow-300 hover:from-amber-300 hover:to-yellow-200 text-slate-950 font-game text-sm sm:text-base font-bold px-4 sm:px-5 py-2.5 rounded-2xl flex items-center gap-2 border-2 border-white cursor-pointer">
+                <i class="fa-solid fa-grid-2"></i>
+                <span id="btnDeckMenuText">Pilih Kartu Soal (10)</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- LAYAR LOBI / MENU PILIHAN KARTU VISUAL (7 PENYISIHAN + 3 FINAL)       -->
+    <!-- ===================================================================== -->
+    <section id="deckSelectorView" class="max-w-6xl w-full mx-auto my-auto space-y-6 pb-4">
+        
+        <!-- Banner Sambutan Panitia -->
+        <div class="bg-slate-900/75 border border-slate-700/80 rounded-3xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4 backdrop-blur-md">
+            <div class="flex items-center gap-3 text-center sm:text-left">
+                <div class="w-11 h-11 rounded-2xl bg-blue-500/20 border border-blue-400/30 text-blue-300 flex items-center justify-center text-xl shrink-0">
+                    <i class="fa-solid fa-hand-pointer"></i>
+                </div>
+                <div>
+                    <h2 class="font-game text-lg sm:text-xl font-bold text-white">Pilih Kartu Paket Soal untuk Dimainkan</h2>
+                    <p class="text-xs sm:text-sm text-slate-300">Tersedia <span class="text-amber-300 font-bold">7 Kartu Penyisihan</span> dan <span class="text-amber-300 font-bold">3 Kartu Final</span> (Masing-masing 25 Soal Benar/Salah).</p>
+                </div>
+            </div>
+            <button onclick="closeDeckSelector()" class="btn-3d bg-blue-600 hover:bg-blue-500 text-white font-game text-sm font-bold px-4 py-2.5 rounded-xl flex items-center gap-2 shrink-0 cursor-pointer">
+                <i class="fa-solid fa-play"></i> <span>Lanjut ke Layar Soal</span>
+            </button>
+        </div>
+
+        <!-- BAGIAN 1: BABAK PENYISIHAN (7 KARTU) -->
+        <div class="bg-slate-900/60 border border-blue-500/30 rounded-3xl p-4 sm:p-6 backdrop-blur-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-700/80">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold shadow">
+                        <i class="fa-solid fa-gamepad"></i>
+                    </span>
+                    <div>
+                        <h3 class="font-game text-xl sm:text-2xl font-bold text-blue-300 tracking-wide">BABAK PENYISIHAN</h3>
+                        <p class="text-xs text-slate-400">7 Kartu Paket Soal Umum Kelas 1 & 2 SD (Total 175 Soal)</p>
+                    </div>
+                </div>
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-blue-950 text-blue-300 border border-blue-700/60">
+                    7 Kartu Tersedia
+                </span>
+            </div>
+
+            <!-- Grid 7 Kartu Penyisihan -->
+            <div id="preliminaryCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
+                <!-- Di-render otomatis oleh JavaScript -->
+            </div>
+        </div>
+
+        <!-- BAGIAN 2: BABAK FINAL / PENENTUAN JUARA (3 KARTU) -->
+        <div class="bg-gradient-to-br from-amber-950/50 via-slate-900/75 to-yellow-950/40 border-2 border-amber-400/50 rounded-3xl p-4 sm:p-6 backdrop-blur-sm shadow-xl">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-amber-500/30">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-9 h-9 rounded-xl bg-gradient-to-tr from-amber-500 to-yellow-300 text-slate-950 flex items-center justify-center font-bold shadow">
+                        <i class="fa-solid fa-crown"></i>
+                    </span>
+                    <div>
+                        <h3 class="font-game text-xl sm:text-2xl font-bold text-amber-300 tracking-wide">BABAK FINAL / PENENTUAN JUARA</h3>
+                        <p class="text-xs text-amber-100/70">3 Kartu Paket Khusus Penyaringan Juara Utama & Tie-Breaker (Total 75 Soal)</p>
+                    </div>
+                </div>
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-400/50">
+                    3 Kartu Spesial
+                </span>
+            </div>
+
+            <!-- Grid 3 Kartu Final -->
+            <div id="finalCardsGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <!-- Di-render otomatis oleh JavaScript -->
+            </div>
+        </div>
+
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ARENA UTAMA KARTU SOAL (LAYAR GAME PLAY)                              -->
+    <!-- ===================================================================== -->
+    <main id="gamePlayView" class="hidden max-w-5xl w-full mx-auto my-auto flex flex-col gap-5">
+        
+        <!-- BAR STATUS & TIMER -->
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-900/70 border border-slate-700/80 px-4 py-3 rounded-2xl backdrop-blur-md">
+            <!-- Info Babak & Nomor -->
+            <div class="flex items-center gap-3">
+                <button onclick="openDeckSelector()" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-600 flex items-center gap-1.5 cursor-pointer" title="Ganti Kartu Soal">
+                    <i class="fa-solid fa-arrow-left"></i> <span>Daftar Kartu</span>
+                </button>
+                <span id="stageBadge" class="px-3 py-1 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider bg-blue-600 text-white shadow">
+                    BABAK PENYISIHAN
+                </span>
+                <div class="font-game text-lg sm:text-xl text-slate-200">
+                    Soal <span id="currentQNum" class="text-amber-400 text-2xl font-bold">1</span> <span class="text-slate-400 text-base">/ 25</span>
+                </div>
+            </div>
+
+            <!-- Kontrol Timer Interaktif -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <div id="timerDisplay" class="font-game text-2xl sm:text-3xl font-bold px-4 py-1 rounded-xl bg-slate-800 border-2 border-slate-600 text-emerald-400 min-w-[85px] text-center">
+                    10s
+                </div>
+                <button onclick="startTimer()" id="btnStartTimer" class="btn-3d bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-3 py-2 rounded-xl text-sm flex items-center gap-1.5 cursor-pointer" title="Mulai Hitung Mundur 10 Detik">
+                    <i class="fa-solid fa-play"></i> <span class="hidden sm:inline">Timer</span>
+                </button>
+                <button onclick="resetTimer()" class="btn-3d bg-slate-700 hover:bg-slate-600 text-white font-bold px-3 py-2 rounded-xl text-sm cursor-pointer" title="Reset Timer">
+                    <i class="fa-solid fa-rotate-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- KARTU SOAL UTAMA -->
+        <div id="questionCard" class="game-card rounded-3xl p-6 sm:p-10 text-slate-800 relative flex flex-col justify-between min-h-[280px] sm:min-h-[340px]">
+            <!-- Header Kartu: Badge Mapel & Dekorasi -->
+            <div class="flex items-center justify-between border-b-2 border-slate-100 pb-4 mb-4">
+                <div class="flex items-center gap-2.5">
+                    <span id="subjectBadge" class="font-game px-4 py-1.5 rounded-full text-sm sm:text-base font-bold text-white shadow-md bg-emerald-600">
+                        <i class="fa-solid fa-mosque mr-1.5"></i> PAI
+                    </span>
+                    <span id="cardTitleLabel" class="text-xs sm:text-sm font-semibold text-slate-400 hidden sm:inline">
+                        Kartu #01 — Paket Awal
+                    </span>
+                </div>
+                <div class="flex gap-1.5">
+                    <span class="w-3.5 h-3.5 rounded-full bg-rose-400"></span>
+                    <span class="w-3.5 h-3.5 rounded-full bg-amber-400"></span>
+                    <span class="w-3.5 h-3.5 rounded-full bg-emerald-400"></span>
+                </div>
+            </div>
+
+            <!-- Teks Pernyataan Soal -->
+            <div class="my-auto py-4 text-center">
+                <p id="questionText" class="font-game text-2xl sm:text-4xl md:text-[2.6rem] font-semibold text-slate-800 leading-snug sm:leading-tight">
+                    Memuat soal...
+                </p>
+            </div>
+
+            <!-- Footer Kartu: Panduan Visual Peserta -->
+            <div class="pt-4 border-t-2 border-slate-100 flex items-center justify-center gap-4 sm:gap-8 text-sm sm:text-base font-game">
+                <div class="flex items-center gap-2 px-4 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 font-bold">
+                    <i class="fa-solid fa-circle-check text-emerald-500 text-lg"></i> ANGKAT HIJAU = BENAR
+                </div>
+                <div class="flex items-center gap-2 px-4 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 font-bold">
+                    <i class="fa-solid fa-circle-xmark text-rose-500 text-lg"></i> ANGKAT MERAH = SALAH
+                </div>
+            </div>
+        </div>
+
+        <!-- TOMBOL NAVIGASI SOAL -->
+        <div class="grid grid-cols-3 gap-3 sm:gap-4">
+            <button onclick="prevQuestion()" id="btnPrev" class="btn-3d bg-slate-700 hover:bg-slate-600 disabled:opacity-40 disabled:cursor-not-allowed text-white font-game text-base sm:text-xl font-bold py-3.5 px-4 rounded-2xl flex items-center justify-center gap-2 cursor-pointer">
+                <i class="fa-solid fa-arrow-left"></i> <span>Sebelumnya</span>
+            </button>
+
+            <button onclick="randomQuestion()" class="btn-3d bg-amber-400 hover:bg-amber-300 text-slate-950 font-game text-base sm:text-xl font-bold py-3.5 px-4 rounded-2xl flex items-center justify-center gap-2 cursor-pointer">
+                <i class="fa-solid fa-shuffle"></i> <span>Acak Soal</span>
+            </button>
+
+            <button onclick="nextQuestion()" id="btnNext" class="btn-3d bg-blue-500 hover:bg-blue-400 disabled:opacity-40 disabled:cursor-not-allowed text-white font-game text-base sm:text-xl font-bold py-3.5 px-4 rounded-2xl flex items-center justify-center gap-2 cursor-pointer">
+                <span>Berikutnya</span> <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+
+    </main>
+
+    <!-- PANEL KUNCI JAWABAN KHUSUS PANITIA (BAWAH) -->
+    <section id="committeeSection" class="hidden max-w-5xl w-full mx-auto mt-6 bg-slate-900/90 border-2 border-slate-700 rounded-3xl p-4 sm:p-5 shadow-2xl">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center border border-amber-500/30">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
+                <div>
+                    <h2 class="font-game text-base sm:text-lg font-bold text-amber-300 leading-none">PANEL KUNCI JAWABAN PANITIA</h2>
+                    <p class="text-xs text-slate-400 mt-1">Sembunyikan panel ini jika layar ditampilkan ke proyektor peserta</p>
+                </div>
+            </div>
+
+            <button onclick="toggleCommitteePanel()" id="btnToggleAnswer" class="btn-3d bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl flex items-center gap-2 cursor-pointer">
+                <i id="eyeIcon" class="fa-solid fa-eye"></i>
+                <span id="toggleText">Tampilkan Jawaban Panitia</span>
+            </button>
+        </div>
+
+        <!-- Konten Jawaban Panitia (Default Tersembunyi agar aman saat proyeksi) -->
+        <div id="committeeContent" class="hidden mt-4 pt-4 border-t border-slate-800 space-y-4">
+            <!-- Box Jawaban Soal Aktif -->
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 bg-slate-950 p-4 rounded-2xl border border-slate-800">
+                <div class="flex items-center gap-4">
+                    <span class="text-sm font-semibold text-slate-400">Kunci Jawaban Soal #<span id="ansQNum">1</span>:</span>
+                    <span id="answerBadge" class="font-game text-xl sm:text-2xl font-bold px-6 py-1.5 rounded-xl bg-emerald-500 text-slate-950 shadow-lg">
+                        BENAR
+                    </span>
+                </div>
+                <div id="answerNote" class="text-sm text-amber-200 bg-amber-950/50 border border-amber-700/50 px-3.5 py-2 rounded-xl text-center sm:text-right">
+                    <i class="fa-solid fa-circle-info mr-1 text-amber-400"></i> <span id="noteText">Pernyataan sesuai materi.</span>
+                </div>
+            </div>
+
+            <!-- Navigasi Cepat Nomor 1 - 25 -->
+            <div>
+                <p class="text-xs font-semibold text-slate-400 mb-2 uppercase tracking-wider">Pilih Nomor Soal Cepat (Kartu Aktif):</p>
+                <div id="quickNavGrid" class="grid grid-cols-5 sm:grid-cols-13 md:grid-cols-25 gap-1.5">
+                    <!-- Tombol nomor 1-25 di-render via JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SCRIPT DATA 250 SOAL & LOGIKA GAME -->
+    <script>
+        // =========================================================================
+        // DATABASE LENGKAP 10 KARTU (7 PENYISIHAN + 3 FINAL = 250 SOAL)
+        // =========================================================================
+        const GAME_CARDS = [
+            // ---------------------------------------------------------------------
+            // KARTU #01 — Babak Penyisihan (Paket Awal)
+            // ---------------------------------------------------------------------
+            {
+                id: 1,
+                stage: "BABAK PENYISIHAN",
+                title: "Kartu #01 — Paket Awal",
+                questions: [
+                    { m: "PAI", q: "Rukun Islam yang pertama adalah mengucapkan dua kalimat syahadat.", a: "BENAR", note: "Syahadat adalah rukun Islam ke-1." },
+                    { m: "P2", q: "Lambang sila pertama Pancasila adalah pohon beringin.", a: "SALAH", note: "Seharusnya Bintang Emas (Pohon beringin adalah sila ke-3)." },
+                    { m: "MTK", q: "Hasil dari 5 + 4 adalah 9.", a: "BENAR", note: "5 + 4 = 9." },
+                    { m: "B. INDO", q: "Huruf vokal terdiri dari a, i, u, e, dan o.", a: "BENAR", note: "Ada 5 huruf vokal: a, i, u, e, o." },
+                    { m: "PAI", q: "Sebelum makan, umat Islam dianjurkan membaca doa dan menggunakan tangan kiri.", a: "SALAH", note: "Seharusnya menggunakan tangan kanan." },
+                    { m: "P2", q: "Warna bendera negara Indonesia adalah merah di atas dan putih di bawah.", a: "BENAR", note: "Sang Saka Merah Putih." },
+                    { m: "MTK", q: "Angka 15 lebih kecil daripada angka 12.", a: "SALAH", note: "15 lebih besar daripada 12." },
+                    { m: "B. INDO", q: "Kata 'ibu' diawali dengan huruf konsonan.", a: "SALAH", note: "Huruf pertama 'i' adalah huruf vokal." },
+                    { m: "PAI", q: "Jumlah rakaat salat Subuh adalah 2 rakaat.", a: "BENAR", note: "Salat Subuh berjumlah 2 rakaat." },
+                    { m: "P2", q: "Mematuhi aturan di rumah membuat suasana keluarga menjadi rukun.", a: "BENAR", note: "Aturan menciptakan ketertiban dan kerukunan." },
+                    { m: "MTK", q: "Bentuk roda sepeda menyerupai bangun datar lingkaran.", a: "BENAR", note: "Roda berbentuk lingkaran." },
+                    { m: "B. INDO", q: "Tanda titik (.) digunakan untuk mengakhiri kalimat berita.", a: "BENAR", note: "Kalimat berita diakhiri tanda titik." },
+                    { m: "PAI", q: "Nabi terakhir yang diutus Allah SWT adalah Nabi Muhammad SAW.", a: "BENAR", note: "Nabi Muhammad SAW adalah Khatamul Anbiya (penutup para nabi)." },
+                    { m: "P2", q: "Berdoa sebelum belajar merupakan pengamalan Pancasila sila ke-1.", a: "BENAR", note: "Sila ke-1 berkaitan dengan Ketuhanan / ibadah." },
+                    { m: "MTK", q: "Hasil pengurangan dari 10 - 3 adalah 6.", a: "SALAH", note: "Seharusnya 10 - 3 = 7." },
+                    { m: "B. INDO", q: "Jika kita berbuat salah kepada teman, kita harus mengucapkan kata 'tolong'.", a: "SALAH", note: "Seharusnya mengucapkan kata 'maaf'." },
+                    { m: "PAI", q: "Surat Al-Fatihah wajib dibaca ketika melaksanakan salat.", a: "BENAR", note: "Membaca Al-Fatihah termasuk rukun salat." },
+                    { m: "P2", q: "Lagu kebangsaan Indonesia adalah 'Indonesia Raya'.", a: "BENAR", note: "Lagu kebangsaan RI adalah Indonesia Raya." },
+                    { m: "MTK", q: "Bilangan sesudah angka 19 adalah 20.", a: "BENAR", note: "Urutan: 18, 19, 20." },
+                    { m: "B. INDO", q: "Mata berfungsi untuk mendengar suara.", a: "SALAH", note: "Mata untuk melihat; telinga untuk mendengar." },
+                    { m: "PAI", q: "Kitab suci umat Islam adalah Al-Qur'an.", a: "BENAR", note: "Al-Qur'an adalah kitab suci umat Islam." },
+                    { m: "P2", q: "Membersihkan ruang kelas bersama-sama disebut kerja bakti atau piket.", a: "BENAR", note: "Piket kelas melatih kerja sama." },
+                    { m: "MTK", q: "Benda yang berbentuk segitiga memiliki 4 sisi.", a: "SALAH", note: "Segitiga memiliki 3 sisi." },
+                    { m: "B. INDO", q: "Kata 'kucing' terdiri dari 2 suku kata, yaitu ku-cing.", a: "BENAR", note: "Ku - cing (2 suku kata)." },
+                    { m: "PAI", q: "Mencuri barang milik teman adalah perbuatan yang terpuji.", a: "SALAH", note: "Mencuri adalah perbuatan tercela / berdosa." }
+                ]
+            },
+
+            // ---------------------------------------------------------------------
+            // KARTU #02 — Babak Penyisihan (Paket Semangat)
+            // ---------------------------------------------------------------------
+            {
+                id: 2,
+                stage: "BABAK PENYISIHAN",
+                title: "Kartu #02 — Paket Semangat",
+                questions: [
+                    { m: "PAI", q: "Rukun Iman berjumlah 6 perkara.", a: "BENAR", note: "Ada 6 Rukun Iman." },
+                    { m: "P2", q: "Sila kedua Pancasila berbunyi 'Kemanusiaan yang adil dan beradab'.", a: "BENAR", note: "Bunyi sila ke-2 Pancasila tepat." },
+                    { m: "MTK", q: "Hasil penjumlahan dari 7 + 6 adalah 13.", a: "BENAR", note: "7 + 6 = 13." },
+                    { m: "B. INDO", q: "Tanda tanya (?) digunakan di akhir kalimat perintah.", a: "SALAH", note: "Tanda tanya untuk kalimat tanya; kalimat perintah memakai tanda seru (!)." },
+                    { m: "PAI", q: "Salat Magrib dikerjakan pada waktu pagi hari.", a: "SALAH", note: "Salat Magrib dikerjakan saat matahari terbenam (petang)." },
+                    { m: "P2", q: "Simbol sila ke-3 Pancasila adalah Pohon Beringin.", a: "BENAR", note: "Pohon beringin melambangkan Persatuan Indonesia." },
+                    { m: "MTK", q: "Satu minggu terdiri dari 7 hari.", a: "BENAR", note: "Senin sampai Minggu berjumlah 7 hari." },
+                    { m: "B. INDO", q: "Ketika diberi hadiah oleh orang lain, kita mengucapkan 'terima kasih'.", a: "BENAR", note: "Ungkapan santun saat menerima pemberian." },
+                    { m: "PAI", q: "Berwudu dilakukan sebelum kita melaksanakan ibadah salat.", a: "BENAR", note: "Wudu adalah syarat sah salat untuk bersuci." },
+                    { m: "P2", q: "Berteman di sekolah boleh memilih-milih berdasarkan warna kulit saja.", a: "SALAH", note: "Kita tidak boleh membeda-bedakan teman." },
+                    { m: "MTK", q: "Angka 2 pada bilangan 24 menempati nilai tempat puluhan.", a: "BENAR", note: "24 = 2 puluhan + 4 satuan." },
+                    { m: "B. INDO", q: "Huruf kapital digunakan di awal nama orang.", a: "BENAR", note: "Contoh: Budi, Siti, Ahmad." },
+                    { m: "PAI", q: "Malaikat yang bertugas menyampaikan wahyu adalah Malaikat Jibril.", a: "BENAR", note: "Tugas Malaikat Jibril menyampaikan wahyu." },
+                    { m: "P2", q: "Dasar negara Indonesia adalah Pancasila.", a: "BENAR", note: "Pancasila adalah dasar negara RI." },
+                    { m: "MTK", q: "12 + 0 hasilnya adalah 0.", a: "SALAH", note: "Seharusnya 12 + 0 = 12." },
+                    { m: "B. INDO", q: "Hidung digunakan untuk mencium bau.", a: "BENAR", note: "Hidung adalah indra penciuman." },
+                    { m: "PAI", q: "Jumlah rakaat salat Isya adalah 4 rakaat.", a: "BENAR", note: "Salat Isya berjumlah 4 rakaat." },
+                    { m: "P2", q: "Membuang sampah di laci meja kelas adalah perbuatan mematuhi aturan.", a: "SALAH", note: "Sampah harus dibuang di tempat sampah." },
+                    { m: "MTK", q: "Urutan bilangan dari terkecil: 8, 5, 10, 12.", a: "SALAH", note: "Salah karena 8 lebih besar dari 5 (seharusnya 5, 8, 10, 12)." },
+                    { m: "B. INDO", q: "Lawan kata dari 'besar' adalah 'kecil'.", a: "BENAR", note: "Antonim besar adalah kecil." },
+                    { m: "PAI", q: "Basmalah berbunyi Bismillahirrahmanirrahim.", a: "BENAR", note: "Bacaan Basmalah tepat." },
+                    { m: "P2", q: "Lambang negara Indonesia adalah Burung Garuda.", a: "BENAR", note: "Garuda Pancasila adalah lambang negara." },
+                    { m: "MTK", q: "Papan tulis di kelas umumnya berbentuk persegi panjang.", a: "BENAR", note: "Bentuk umum papan tulis adalah persegi panjang." },
+                    { m: "B. INDO", q: "Kata 'sekolah' memiliki 3 suku kata: se-ko-lah.", a: "BENAR", note: "Se - ko - lah (3 suku kata)." },
+                    { m: "PAI", q: "Menyayangi kedua orang tua adalah kewajiban setiap anak.", a: "BENAR", note: "Berbakti kepada orang tua (Birrul Walidain)." }
+                ]
+            },
+
+            // ---------------------------------------------------------------------
+            // KARTU #03 — Babak Penyisihan (Paket Cerdas)
+            // ---------------------------------------------------------------------
+            {
+                id: 3,
+                stage: "BABAK PENYISIHAN",
+                title: "Kartu #03 — Paket Cerdas",
+                questions: [
+                    { m: "PAI", q: "Rukun Islam yang kelima adalah menunaikan ibadah haji bagi yang mampu.", a: "BENAR", note: "Haji ke Baitullah adalah rukun Islam ke-5." },
+                    { m: "P2", q: "Sila keempat Pancasila dilambangkan dengan Kepala Banteng.", a: "BENAR", note: "Kepala banteng melambangkan sila ke-4." },
+                    { m: "MTK", q: "Hasil dari 15 - 7 adalah 8.", a: "BENAR", note: "15 - 7 = 8." },
+                    { m: "B. INDO", q: "Tanda seru (!) dipakai pada akhir kalimat perintah atau seruan.", a: "BENAR", note: "Contoh: Tutup pintunya!" },
+                    { m: "PAI", q: "Surat An-Nas terdiri dari 6 ayat.", a: "BENAR", note: "Surat An-Nas berjumlah 6 ayat." },
+                    { m: "P2", q: "Berdiskusi untuk memilih ketua kelas adalah contoh musyawarah.", a: "BENAR", note: "Musyawarah sesuai dengan sila ke-4." },
+                    { m: "MTK", q: "Nilai tempat satuan pada bilangan 18 adalah angka 1.", a: "SALAH", note: "Seharusnya angka 8 (angka 1 menempati puluhan)." },
+                    { m: "B. INDO", q: "Saat ingin meminta bantuan teman, kita mengucapkan kata 'permisi'.", a: "SALAH", note: "Seharusnya mengucapkan kata 'tolong'." },
+                    { m: "PAI", q: "Allah Maha Esa artinya Allah itu hanya ada satu.", a: "BENAR", note: "Al-Ahad / Esa berarti tunggal atau satu." },
+                    { m: "P2", q: "Aturan di sekolah hanya wajib ditaati oleh siswa kelas 1 saja.", a: "SALAH", note: "Aturan sekolah wajib ditaati seluruh warga sekolah." },
+                    { m: "MTK", q: "Bangun datar persegi memiliki 4 sisi yang sama panjang.", a: "BENAR", note: "Ciri persegi adalah 4 sisinya sama panjang." },
+                    { m: "B. INDO", q: "Telinga berfungsi untuk melihat pemandangan.", a: "SALAH", note: "Telinga berfungsi untuk mendengar." },
+                    { m: "PAI", q: "Puasa di bulan Ramadan termasuk ke dalam Rukun Iman.", a: "SALAH", note: "Puasa Ramadan termasuk Rukun Islam ke-4." },
+                    { m: "P2", q: "Semboyan negara Indonesia adalah Bhinneka Tunggal Ika.", a: "BENAR", note: "Tertulis pada pita cengkeraman Garuda." },
+                    { m: "MTK", q: "9 + 9 hasilnya sama dengan 18.", a: "BENAR", note: "9 + 9 = 18." },
+                    { m: "B. INDO", q: "Kata 'bola' dan 'baju' diawali oleh huruf yang sama, yaitu huruf B.", a: "BENAR", note: "B-ola dan B-aju diawali huruf B." },
+                    { m: "PAI", q: "Ketika masuk ke kamar mandi, kita mendahulukan kaki kanan.", a: "SALAH", note: "Masuk kamar mandi mendahulukan kaki kiri." },
+                    { m: "P2", q: "Membantu ibu merapikan tempat tidur adalah sikap terpuji di rumah.", a: "BENAR", note: "Membantu orang tua meringankan pekerjaan rumah." },
+                    { m: "MTK", q: "Dalam 1 hari ada 12 jam.", a: "SALAH", note: "Dalam 1 hari semalam ada 24 jam." },
+                    { m: "B. INDO", q: "Lawan kata dari 'panas' adalah 'dingin'.", a: "BENAR", note: "Antonim panas adalah dingin." },
+                    { m: "PAI", q: "Kiblat umat Islam saat salat menghadap ke arah Ka'bah.", a: "BENAR", note: "Ka'bah berada di Masjidil Haram, Makkah." },
+                    { m: "P2", q: "Bunyi sila kelima Pancasila adalah 'Keadilan sosial bagi seluruh rakyat Indonesia'.", a: "BENAR", note: "Bunyi sila ke-5 Pancasila tepat." },
+                    { m: "MTK", q: "Angka di antara 13 dan 15 adalah 14.", a: "BENAR", note: "Urutan: 13, 14, 15." },
+                    { m: "B. INDO", q: "Nama hari 'senin' jika ditulis di awal kalimat harus memakai huruf besar.", a: "BENAR", note: "Awal kalimat dan nama hari diawali huruf kapital." },
+                    { m: "PAI", q: "Membaca Hamdalah dilakukan ketika selesai melakukan pekerjaan.", a: "BENAR", note: "Alhamdulillah sebagai ungkapan syukur." }
+                ]
+            },
+
+            // ---------------------------------------------------------------------
+            // KARTU #04 — Babak Penyisihan (Paket Tangkas)
+            // ---------------------------------------------------------------------
+            {
+                id: 4,
+                stage: "BABAK PENYISIHAN",
+                title: "Kartu #04 — Paket Tangkas",
+                questions: [
+                    { m: "PAI", q: "Nabi pertama yang diciptakan Allah SWT adalah Nabi Adam AS.", a: "BENAR", note: "Nabi Adam AS adalah manusia dan nabi pertama." },
+                    { m: "P2", q: "Padi dan kapas adalah simbol Pancasila sila ke-5.", a: "BENAR", note: "Padi dan kapas melambangkan sandang dan pangan." },
+                    { m: "MTK", q: "Hasil dari 20 - 10 adalah 10.", a: "BENAR", note: "20 - 10 = 10." },
+                    { m: "B. INDO", q: "Kalimat 'Siapa namamu?' adalah contoh kalimat tanya.", a: "BENAR", note: "Menggunakan kata tanya 'siapa' dan tanda tanya (?)." },
+                    { m: "PAI", q: "Salat Zuhur dikerjakan pada waktu malam hari.", a: "SALAH", note: "Salat Zuhur dikerjakan pada waktu siang hari." },
+                    { m: "P2", q: "Sila ketiga Pancasila berbunyi 'Persatuan Indonesia'.", a: "BENAR", note: "Bunyi sila ke-3 Pancasila tepat." },
+                    { m: "MTK", q: "Benda yang berbentuk bola memiliki sudut yang tajam.", a: "SALAH", note: "Bola berbentuk lengkung dan tidak memiliki sudut." },
+                    { m: "B. INDO", q: "Huruf terakhir pada kata 'rumah' adalah huruf H.", a: "BENAR", note: "r-u-m-a-h (diakhiri huruf h)." },
+                    { m: "PAI", q: "Membayar zakat fitrah termasuk salah satu Rukun Islam.", a: "BENAR", note: "Membayar zakat adalah Rukun Islam ke-3." },
+                    { m: "P2", q: "Jika ada teman yang terjatuh saat bermain, sebaiknya kita menertawakannya.", a: "SALAH", note: "Kita harus menolong teman yang terjatuh." },
+                    { m: "MTK", q: "Hasil dari 6 + 6 + 2 adalah 14.", a: "BENAR", note: "6 + 6 = 12, ditambah 2 = 14." },
+                    { m: "B. INDO", q: "Kita mengunyah makanan menggunakan gigi dan lidah.", a: "BENAR", note: "Gigi mengunyah dan lidah membantu menelan/mengecap." },
+                    { m: "PAI", q: "Asmaul Husna berjumlah 99 nama baik bagi Allah.", a: "BENAR", note: "Ada 99 nama baik Allah (Asmaul Husna)." },
+                    { m: "P2", q: "Upacara bendera di sekolah biasanya dilaksanakan setiap hari Senin.", a: "BENAR", note: "Upacara rutin hari Senin melatih disiplin." },
+                    { m: "MTK", q: "Bilangan 11 dibaca 'sepuluh satu'.", a: "SALAH", note: "Seharusnya dibaca 'sebelas'." },
+                    { m: "B. INDO", q: "Lawan kata dari 'rajin' adalah 'malas'.", a: "BENAR", note: "Antonim rajin adalah malas." },
+                    { m: "PAI", q: "Surat Al-Ikhlas mengajarkan bahwa Allah SWT itu tunggal atau esa.", a: "BENAR", note: "Qul huwallahu ahad (Katakanlah Dialah Allah Yang Maha Esa)." },
+                    { m: "P2", q: "Simbol sila kedua Pancasila adalah Rantai Emas.", a: "BENAR", note: "Rantai emas melambangkan kemanusiaan." },
+                    { m: "MTK", q: "Jam dinding yang jarum pendeknya di angka 3 dan jarum panjang di angka 12 menunjukkan pukul 03.00.", a: "BENAR", note: "Jarum pendek di 3, panjang di 12 = pukul 3 tepat." },
+                    { m: "B. INDO", q: "Kata 'meja' terdiri dari 3 suku kata.", a: "SALAH", note: "Seharusnya 2 suku kata: me - ja." },
+                    { m: "PAI", q: "Berbohong kepada guru adalah perbuatan yang disukai Allah.", a: "SALAH", note: "Berbohong adalah sifat tercela." },
+                    { m: "P2", q: "Berbeda agama dengan teman tetap harus saling menghormati.", a: "BENAR", note: "Toleransi antarumat beragama." },
+                    { m: "MTK", q: "17 lebih besar daripada 14.", a: "BENAR", note: "17 > 14." },
+                    { m: "B. INDO", q: "Saat melewati kerumunan orang tua, kita mengucapkan kata 'permisi'.", a: "BENAR", note: "Ucapan sopan santun saat lewat di depan orang." },
+                    { m: "PAI", q: "Salat Asar berjumlah 4 rakaat.", a: "BENAR", note: "Salat Asar dikerjakan 4 rakaat pada sore hari." }
+                ]
+            },
+
+            // ---------------------------------------------------------------------
+            // KARTU #05 — Babak Penyisihan (Paket Juara)
+            // ---------------------------------------------------------------------
+            {
+                id: 5,
+                stage: "BABAK PENYISIHAN",
+                title: "Kartu #05 — Paket Juara",
+                questions: [
+                    { m: "PAI", q: "Iman kepada malaikat adalah Rukun Iman yang kedua.", a: "BENAR", note: "1. Allah, 2. Malaikat." },
+                    { m: "P2", q: "Jumlah bulu pada sayap Burung Garuda melambangkan tanggal kemerdekaan Indonesia, yaitu 17.", a: "BENAR", note: "17 helai bulu pada masing-masing sayap (tanggal 17)." },
+                    { m: "MTK", q: "Hasil dari 8 + 7 adalah 16.", a: "SALAH", note: "Seharusnya 8 + 7 = 15." },
+                    { m: "B. INDO", q: "Huruf 'b, c, d, f, g' termasuk kelompok huruf konsonan.", a: "BENAR", note: "Huruf mati selain a, i, u, e, o disebut konsonan." },
+                    { m: "PAI", q: "Membasuh wajah saat berwudu dilakukan sebanyak 3 kali.", a: "BENAR", note: "Sunah wudu membasuh anggota wudu 3 kali." },
+                    { m: "P2", q: "Mendengarkan penjelasan guru saat belajar adalah contoh tata tertib di sekolah.", a: "BENAR", note: "Tertib saat pelajaran berlangsung." },
+                    { m: "MTK", q: "1 puluhan ditambah 5 satuan sama dengan 15.", a: "BENAR", note: "10 + 5 = 15." },
+                    { m: "B. INDO", q: "Kalimat 'Tutup pintu itu!' diakhiri dengan tanda tanya.", a: "SALAH", note: "Kalimat tersebut diakhiri tanda seru (!)." },
+                    { m: "PAI", q: "Ar-Rahman artinya Allah Maha Pengasih.", a: "BENAR", note: "Ar-Rahman = Maha Pengasih." },
+                    { m: "P2", q: "Arti dari Bhinneka Tunggal Ika adalah 'Berbeda-beda tetapi tetap satu jua'.", a: "BENAR", note: "Arti semboyan bangsa Indonesia." },
+                    { m: "MTK", q: "Segitiga memiliki 3 buah titik sudut.", a: "BENAR", note: "Segitiga punya 3 sisi dan 3 titik sudut." },
+                    { m: "B. INDO", q: "Lawan kata dari 'tinggi' adalah 'pendek'.", a: "BENAR", note: "Antonim tinggi adalah pendek/rendah." },
+                    { m: "PAI", q: "Salat wajib dalam sehari semalam berjumlah 5 waktu.", a: "BENAR", note: "Subuh, Zuhur, Asar, Magrib, Isya." },
+                    { m: "P2", q: "Menjaga kebersihan lingkungan sekolah hanya tugas penjaga sekolah.", a: "SALAH", note: "Kebersihan sekolah adalah tanggung jawab bersama." },
+                    { m: "MTK", q: "Hasil dari 19 - 5 adalah 14.", a: "BENAR", note: "19 - 5 = 14." },
+                    { m: "B. INDO", q: "Kata 'matahari' memiliki 4 suku kata: ma-ta-ha-ri.", a: "BENAR", note: "Ma - ta - ha - ri (4 suku kata)." },
+                    { m: "PAI", q: "Ketika bersin, umat Islam dianjurkan membaca Alhamdulillah.", a: "BENAR", note: "Adab bersin mengucapkan Alhamdulillah." },
+                    { m: "P2", q: "Tidak menyela pembicaraan orang tua adalah sikap santun di rumah.", a: "BENAR", note: "Menghormati orang tua saat berbicara." },
+                    { m: "MTK", q: "Gajah memiliki ukuran tubuh yang lebih ringan daripada semut.", a: "SALAH", note: "Gajah jauh lebih berat daripada semut." },
+                    { m: "B. INDO", q: "Kulit berfungsi sebagai indra peraba.", a: "BENAR", note: "Kulit merasakan panas, dingin, kasar, halus." },
+                    { m: "PAI", q: "Nabi Ibrahim AS adalah ayah dari Nabi Ismail AS.", a: "BENAR", note: "Nabi Ismail AS adalah putra Nabi Ibrahim AS." },
+                    { m: "P2", q: "Bunyi sila pertama Pancasila adalah 'Ketuhanan Yang Maha Esa'.", a: "BENAR", note: "Bunyi sila ke-1 Pancasila tepat." },
+                    { m: "MTK", q: "Bilangan loncat 2 setelah 2, 4, 6 adalah 8.", a: "BENAR", note: "2, 4, 6, 8 (+2)." },
+                    { m: "B. INDO", q: "Penulisan nama kota 'jakarta' yang benar diawali dengan huruf kecil.", a: "SALAH", note: "Nama kota harus diawali huruf kapital (Jakarta)." },
+                    { m: "PAI", q: "Sifat jujur artinya berkata dan berbuat sesuai dengan kenyataan.", a: "BENAR", note: "Jujur adalah tidak berbohong." }
+                ]
+            },
+
+            // ---------------------------------------------------------------------
+            // KARTU #06 — Babak Penyisihan (Paket Hebat)
+            // ---------------------------------------------------------------------
+            {
+                id: 6,
+                stage: "BABAK PENYISIHAN",
+                title: "Kartu #06 — Paket Hebat",
+                questions: [
+                    { m: "PAI", q: "Rukun Islam yang kedua adalah mendirikan salat.", a: "BENAR", note: "1. Syahadat, 2. Salat." },
+                    { m: "P2", q: "Berbagi bekal makanan dengan teman yang lupa membawa bekal adalah contoh sila ke-2.", a: "BENAR", note: "Saling menolong sesama manusia." },
+                    { m: "MTK", q: "Hasil dari 11 + 8 adalah 19.", a: "BENAR", note: "11 + 8 = 19." },
+                    { m: "B. INDO", q: "Kata 'buku' jika dipisah suku katanya menjadi bu-ku.", a: "BENAR", note: "Bu - ku (2 suku kata)." },
+                    { m: "PAI", q: "Surat Al-Falaq artinya waktu Subuh.", a: "BENAR", note: "Al-Falaq berarti waktu Subuh." },
+                    { m: "P2", q: "Saat menyanyikan lagu Indonesia Raya, sikap kita harus duduk santai.", a: "SALAH", note: "Sikap harus berdiri tegak dan khidmat." },
+                    { m: "MTK", q: "Uang logam 500 rupiah berbentuk persegi.", a: "SALAH", note: "Uang koin/logam berbentuk lingkaran." },
+                    { m: "B. INDO", q: "Tanda koma (,) digunakan untuk memisahkan rincian barang yang dibeli.", a: "BENAR", note: "Contoh: Ibu membeli apel, jeruk, dan mangga." },
+                    { m: "PAI", q: "Kebersihan adalah sebagian dari iman.", a: "BENAR", note: "An-nazhafatu minal iman." },
+                    { m: "P2", q: "Bertengkar dengan adik di rumah adalah perbuatan yang melanggar aturan keluarga.", a: "BENAR", note: "Sesama saudara harus hidup rukun." },
+                    { m: "MTK", q: "16 - 8 hasilnya adalah 8.", a: "BENAR", note: "16 - 8 = 8." },
+                    { m: "B. INDO", q: "Lawan kata dari 'gelap' adalah 'terang'.", a: "BENAR", note: "Antonim gelap adalah terang." },
+                    { m: "PAI", q: "Malaikat yang bertugas mencatat amal baik adalah Malaikat Raqib.", a: "BENAR", note: "Raqib mencatat amal baik, Atid mencatat amal buruk." },
+                    { m: "P2", q: "Warna putih pada bendera Indonesia melambangkan keberanian.", a: "SALAH", note: "Merah = berani, Putih = suci." },
+                    { m: "MTK", q: "Jumlah jari tangan kanan dan tangan kiri manusia seluruhnya ada 10.", a: "BENAR", note: "5 jari kanan + 5 jari kiri = 10 jari." },
+                    { m: "B. INDO", q: "Kalimat 'Adik sedang tidur nyenyak.' adalah kalimat berita.", a: "BENAR", note: "Memberikan informasi dan diakhiri tanda titik." },
+                    { m: "PAI", q: "Makan dan minum sambil berdiri adalah adab yang baik dalam Islam.", a: "SALAH", note: "Sebaiknya makan dan minum sambil duduk." },
+                    { m: "P2", q: "Menghormati guru di sekolah sama pentingnya dengan menghormati orang tua di rumah.", a: "BENAR", note: "Guru adalah orang tua kita di sekolah." },
+                    { m: "MTK", q: "Angka 30 lebih kecil dari angka 25.", a: "SALAH", note: "30 lebih besar dari 25." },
+                    { m: "B. INDO", q: "Kata 'sepatu' berakhiran dengan huruf vokal U.", a: "BENAR", note: "s-e-p-a-t-u (huruf terakhir u)." },
+                    { m: "PAI", q: "Nabi Musa AS diberi mukjizat tongkat yang dapat berubah menjadi ular.", a: "BENAR", note: "Mukjizat Nabi Musa AS atas izin Allah." },
+                    { m: "P2", q: "Memakai seragam sekolah sesuai jadwal adalah bentuk kedisiplinan.", a: "BENAR", note: "Mematuhi tata tertib berpakaian di sekolah." },
+                    { m: "MTK", q: "Dalam 1 tahun terdapat 12 bulan.", a: "BENAR", note: "Januari sampai Desember berjumlah 12 bulan." },
+                    { m: "B. INDO", q: "Menyikat gigi sebaiknya dilakukan sebelum tidur dan sesudah makan.", a: "BENAR", note: "Menjaga kesehatan gigi dan mulut." },
+                    { m: "PAI", q: "Mengucapkan salam ketika bertemu guru atau teman hukumnya sunah dan berpahala.", a: "BENAR", note: "Menebarkan salam mempererat persaudaraan." }
+                ]
+            },
+
+            // ---------------------------------------------------------------------
+            // KARTU #07 — Babak Penyisihan (Paket Bintang)
+            // ---------------------------------------------------------------------
+            {
+                id: 7,
+                stage: "BABAK PENYISIHAN",
+                title: "Kartu #07 — Paket Bintang",
+                questions: [
+                    { m: "PAI", q: "Rukun Iman yang terakhir adalah iman kepada Qada dan Qadar.", a: "BENAR", note: "Rukun Iman ke-6 adalah iman kepada takdir." },
+                    { m: "P2", q: "Sila keempat Pancasila mengajarkan kita untuk menyelesaikan masalah dengan cara berkelahi.", a: "SALAH", note: "Seharusnya dengan cara musyawarah." },
+                    { m: "MTK", q: "Hasil dari 4 + 5 + 6 adalah 15.", a: "BENAR", note: "4 + 5 = 9, ditambah 6 = 15." },
+                    { m: "B. INDO", q: "Huruf vokal dalam kata 'ayam' hanya ada satu jenis, yaitu huruf A.", a: "BENAR", note: "Kata a-y-a-m huruf vokalnya hanya 'a'." },
+                    { m: "PAI", q: "Niat salat dibaca di dalam hati bersamaan dengan Takbiratul Ihram.", a: "BENAR", note: "Niat adalah rukun pertama dalam salat." },
+                    { m: "P2", q: "Kerja sama membuat pekerjaan yang berat menjadi terasa lebih ringan.", a: "BENAR", note: "Manfaat gotong royong / kerja sama." },
+                    { m: "MTK", q: "2 puluhan + 0 satuan = 20.", a: "BENAR", note: "20 + 0 = 20." },
+                    { m: "B. INDO", q: "Lawan kata dari 'cepat' adalah 'lambat'.", a: "BENAR", note: "Antonim cepat adalah lambat." },
+                    { m: "PAI", q: "Ar-Rahim artinya Allah Maha Penyayang.", a: "BENAR", note: "Ar-Rahim = Maha Penyayang." },
+                    { m: "P2", q: "Warna merah pada bendera Indonesia melambangkan keberanian.", a: "BENAR", note: "Merah berarti berani." },
+                    { m: "MTK", q: "Penggaris panjang biasanya memiliki bentuk menyerupai persegi panjang.", a: "BENAR", note: "Penggaris lurus berbentuk persegi panjang." },
+                    { m: "B. INDO", q: "Kalimat 'Kapan kamu pulang?' harus diakhiri dengan tanda seru.", a: "SALAH", note: "Seharusnya diakhiri tanda tanya (?)." },
+                    { m: "PAI", q: "Surat Al-Kautsar adalah surat terpendek dalam Al-Qur'an yang terdiri dari 3 ayat.", a: "BENAR", note: "Al-Kautsar terdiri dari 3 ayat." },
+                    { m: "P2", q: "Mencoret-coret tembok kelas adalah sikap menjaga fasilitas sekolah.", a: "SALAH", note: "Mencoret tembok adalah perbuatan merusak." },
+                    { m: "MTK", q: "Hasil dari 14 - 9 adalah 6.", a: "SALAH", note: "Seharusnya 14 - 9 = 5." },
+                    { m: "B. INDO", q: "Saat menerima bantuan dari teman, kita wajib mengucapkan 'maaf'.", a: "SALAH", note: "Seharusnya mengucapkan 'terima kasih'." },
+                    { m: "PAI", q: "Wudu menjadi batal apabila kita buang angin atau kentut.", a: "BENAR", note: "Keluar sesuatu dari kubul/dubur membatalkan wudu." },
+                    { m: "P2", q: "Perisai yang ada di dada Burung Garuda berisi lambang-lambang sila Pancasila.", a: "BENAR", note: "Ada 5 simbol sila pada perisai Garuda." },
+                    { m: "MTK", q: "Hari setelah hari Kamis adalah hari Jumat.", a: "BENAR", note: "Urutan hari: Kamis, Jumat, Sabtu." },
+                    { m: "B. INDO", q: "Kata 'minum' diawali oleh huruf M dan diakhiri huruf M.", a: "BENAR", note: "m-i-n-u-m (awal m, akhir m)." },
+                    { m: "PAI", q: "Nabi Nuh AS terkenal dengan mukjizat membuat kapal besar untuk menyelamatkan umatnya dari banjir.", a: "BENAR", note: "Kisah Nabi Nuh AS dan bahtera besar." },
+                    { m: "P2", q: "Mengantre dengan tertib saat membeli jajan di kantin adalah aturan yang baik.", a: "BENAR", note: "Budaya antre melatih kedisiplinan." },
+                    { m: "MTK", q: "Bilangan 10 merupakan bilangan genap.", a: "BENAR", note: "10 habis dibagi 2 (bilangan genap)." },
+                    { m: "B. INDO", q: "Membaca buku di tempat yang gelap sangat baik untuk kesehatan mata.", a: "SALAH", note: "Membaca di tempat gelap dapat merusak mata." },
+                    { m: "PAI", q: "Doa sebelum tidur berbunyi Bismika Allahumma ahya wa bismika amut.", a: "BENAR", note: "Doa sebelum tidur tepat." }
+                ]
+            },
+
+            // ---------------------------------------------------------------------
+            // KARTU FINAL #01 — Penentuan Juara (Paket Emas)
+            // ---------------------------------------------------------------------
+            {
+                id: 8,
+                stage: "BABAK FINAL",
+                title: "Kartu Final #01 — Paket Emas",
+                questions: [
+                    { m: "PAI", q: "Jumlah rakaat seluruh salat wajib dalam sehari semalam adalah 17 rakaat.", a: "BENAR", note: "Subuh(2) + Zuhur(4) + Asar(4) + Magrib(3) + Isya(4) = 17." },
+                    { m: "P2", q: "Pencipta lagu kebangsaan 'Indonesia Raya' adalah W.R. Supratman.", a: "BENAR", note: "Wage Rudolf Supratman." },
+                    { m: "MTK", q: "Hasil dari 20 - 8 + 3 adalah 15.", a: "BENAR", note: "20 - 8 = 12, ditambah 3 = 15." },
+                    { m: "B. INDO", q: "Pada kalimat 'Budi pergi ke Bandung', terdapat 2 kata yang wajib memakai huruf kapital.", a: "BENAR", note: "Budi (nama orang/awal kalimat) dan Bandung (nama kota)." },
+                    { m: "PAI", q: "Urutan berwudu setelah membasuh muka adalah mengusap sebagian kepala.", a: "SALAH", note: "Seharusnya membasuh kedua tangan sampai siku." },
+                    { m: "P2", q: "Pita yang dicengkeram oleh kaki Burung Garuda bertuliskan 'Pancasila'.", a: "SALAH", note: "Seharusnya bertuliskan 'Bhinneka Tunggal Ika'." },
+                    { m: "MTK", q: "Bilangan genap di antara angka 11 dan 15 adalah 12 dan 14.", a: "BENAR", note: "Di antara 11 dan 15 ada 12, 13, 14 (genap: 12 & 14)." },
+                    { m: "B. INDO", q: "Kata 'bermain' jika dihilangkan imbuhan ber- maka kata dasarnya adalah 'main'.", a: "BENAR", note: "ber + main = bermain." },
+                    { m: "PAI", q: "Al-Malik dalam Asmaul Husna memiliki arti Allah Maha Merajai.", a: "BENAR", note: "Al-Malik = Maha Merajai." },
+                    { m: "P2", q: "Hari Kesaktian Pancasila diperingati setiap tanggal 1 Juni.", a: "SALAH", note: "1 Juni adalah Hari Lahir Pancasila (Kesaktian Pancasila 1 Oktober)." },
+                    { m: "MTK", q: "Jika sekarang hari Senin, maka 2 hari lagi adalah hari Rabu.", a: "BENAR", note: "Senin -> Selasa (1) -> Rabu (2)." },
+                    { m: "B. INDO", q: "Dalam kata 'pelangi', terdapat 3 huruf vokal yaitu e, a, dan i.", a: "BENAR", note: "p-e-l-a-n-g-i (vokal: e, a, i)." },
+                    { m: "PAI", q: "Malaikat Mikail bertugas membagikan rezeki dan menurunkan hujan.", a: "BENAR", note: "Tugas Malaikat Mikail." },
+                    { m: "P2", q: "Kepala banteng pada perisai Garuda memiliki latar belakang warna merah.", a: "BENAR", note: "Sila ke-4 berlatar belakang warna merah." },
+                    { m: "MTK", q: "Nilai angka 5 pada bilangan 25 adalah 50.", a: "SALAH", note: "Seharusnya 5 (menempati satuan)." },
+                    { m: "B. INDO", q: "Tanda titik dua (:) digunakan di akhir kalimat tanya.", a: "SALAH", note: "Kalimat tanya diakhiri tanda tanya (?)." },
+                    { m: "PAI", q: "Salat yang jumlah rakaatnya ganjil adalah salat Magrib.", a: "BENAR", note: "Salat Magrib berjumlah 3 rakaat (ganjil)." },
+                    { m: "P2", q: "Menghargai pendapat teman saat berdiskusi merupakan pengamalan sila ke-4.", a: "BENAR", note: "Sikap demokratis dan bermusyawarah." },
+                    { m: "MTK", q: "1 lusin pensil berjumlah 10 buah.", a: "SALAH", note: "1 lusin = 12 buah." },
+                    { m: "B. INDO", q: "Sinonim atau persamaan kata dari 'senang' adalah 'gembira'.", a: "BENAR", note: "Senang bersinonim dengan gembira/bahagia." },
+                    { m: "PAI", q: "Ibu dari Nabi Muhammad SAW bernama Siti Aminah.", a: "BENAR", note: "Ayah: Abdullah, Ibu: Siti Aminah." },
+                    { m: "P2", q: "Rantai emas pada sila kedua Pancasila terdiri dari mata rantai berbentuk persegi dan lingkaran.", a: "BENAR", note: "Persegi (laki-laki) dan lingkaran (perempuan)." },
+                    { m: "MTK", q: "Bangun datar lingkaran tidak memiliki titik sudut sama sekali.", a: "BENAR", note: "Lingkaran memiliki 0 titik sudut." },
+                    { m: "B. INDO", q: "Kata 'dokter' adalah orang yang bertugas mengobati orang sakit.", a: "BENAR", note: "Profesi dokter mengobati pasien." },
+                    { m: "PAI", q: "Tayamum dilakukan menggunakan debu yang suci sebagai pengganti wudu jika tidak ada air.", a: "BENAR", note: "Tayamum adalah keringanan bersuci dengan debu suci." }
+                ]
+            },
+
+            // ---------------------------------------------------------------------
+            // KARTU FINAL #02 — Penentuan Juara (Paket Berlian)
+            // ---------------------------------------------------------------------
+            {
+                id: 9,
+                stage: "BABAK FINAL",
+                title: "Kartu Final #02 — Paket Berlian",
+                questions: [
+                    { m: "PAI", q: "Rukun Iman yang keempat adalah iman kepada Rasul-rasul Allah.", a: "BENAR", note: "1. Allah, 2. Malaikat, 3. Kitab, 4. Rasul." },
+                    { m: "P2", q: "Jumlah bulu pada ekor Burung Garuda berjumlah 8 helai yang melambangkan bulan Agustus.", a: "BENAR", note: "8 helai bulu ekor = bulan ke-8 (Agustus)." },
+                    { m: "MTK", q: "Jika Andi punya 12 kelereng lalu diberikan ke Budi 5, sisa kelereng Andi adalah 7.", a: "BENAR", note: "12 - 5 = 7." },
+                    { m: "B. INDO", q: "Kata 'kupu-kupu' memiliki 4 suku kata.", a: "BENAR", note: "ku - pu - ku - pu (4 suku kata)." },
+                    { m: "PAI", q: "Membaca doa Iftitah dalam salat hukumnya wajib, jika lupa salat menjadi batal.", a: "SALAH", note: "Membaca doa Iftitah hukumnya sunah." },
+                    { m: "P2", q: "Musyawarah dilakukan untuk mencapai kata mufakat atau kesepakatan bersama.", a: "BENAR", note: "Tujuan musyawarah adalah mufakat." },
+                    { m: "MTK", q: "Angka 19 berada tepat sebelum angka 18.", a: "SALAH", note: "Angka 19 berada sesudah angka 18." },
+                    { m: "B. INDO", q: "Kalimat 'Tolong ambilkan sapu itu!' merupakan kalimat ajakan.", a: "SALAH", note: "Kalimat tersebut adalah kalimat perintah/permintaan tolong." },
+                    { m: "PAI", q: "Al-Quddus dalam Asmaul Husna artinya Allah Maha Suci.", a: "BENAR", note: "Al-Quddus = Maha Suci." },
+                    { m: "P2", q: "Menggunakan produk buatan dalam negeri merupakan wujud cinta tanah air sesuai sila ke-3.", a: "BENAR", note: "Cinta produk Indonesia (Persatuan Indonesia)." },
+                    { m: "MTK", q: "Hasil dari 9 + 8 - 7 adalah 10.", a: "BENAR", note: "9 + 8 = 17, dikurangi 7 = 10." },
+                    { m: "B. INDO", q: "Huruf 'A, I, U, E, O' disebut juga sebagai huruf hidup.", a: "BENAR", note: "Huruf vokal disebut juga huruf hidup." },
+                    { m: "PAI", q: "Malaikat yang bertugas menanyai manusia di dalam kubur adalah Munkar dan Nakir.", a: "BENAR", note: "Munkar dan Nakir bertugas di alam kubur." },
+                    { m: "P2", q: "Pohon beringin pada lambang Pancasila memiliki latar belakang warna putih.", a: "BENAR", note: "Sila ke-3 (Pohon Beringin) berlatar belakang putih." },
+                    { m: "MTK", q: "Bilangan ganjil terbesar yang kurang dari 10 adalah 9.", a: "BENAR", note: "Bilangan ganjil < 10: 1, 3, 5, 7, 9." },
+                    { m: "B. INDO", q: "Lawan kata dari 'bersih' adalah 'rapi'.", a: "SALAH", note: "Lawan kata bersih adalah kotor." },
+                    { m: "PAI", q: "Kota tempat kelahiran Nabi Muhammad SAW adalah kota Madinah.", a: "SALAH", note: "Nabi Muhammad SAW lahir di kota Makkah." },
+                    { m: "P2", q: "Sila pertama Pancasila dilambangkan dengan bintang bersudut lima.", a: "BENAR", note: "Bintang emas bersudut lima." },
+                    { m: "MTK", q: "Jam yang menunjukkan pukul setengah tujuh pagi ditulis 06.30.", a: "BENAR", note: "Pukul 06 lewat 30 menit = setengah tujuh." },
+                    { m: "B. INDO", q: "Kalimat 'Ayo kita bermain bersama!' adalah contoh kalimat ajakan.", a: "BENAR", note: "Ditandai dengan kata ajakan 'Ayo'." },
+                    { m: "PAI", q: "Kitab Injil diturunkan kepada Nabi Isa AS.", a: "BENAR", note: "Taurat (Musa), Zabur (Daud), Injil (Isa), Al-Qur'an (Muhammad)." },
+                    { m: "P2", q: "Tidak membeda-bedakan teman berdasarkan suku bangsa adalah sikap menjaga persatuan.", a: "BENAR", note: "Pengamalan sila ke-3 Pancasila." },
+                    { m: "MTK", q: "2 lembar uang seribuan nilainya sama dengan 1 keping uang logam seribuan.", a: "SALAH", note: "2 lembar seribuan = Rp2.000, tidak sama dengan Rp1.000." },
+                    { m: "B. INDO", q: "Kata 'membaca' jika dipenggal suku katanya menjadi mem-ba-ca.", a: "BENAR", note: "mem - ba - ca (3 suku kata)." },
+                    { m: "PAI", q: "Doa keluar rumah diawali dengan kalimat Bismillahi tawakkaltu 'alallah.", a: "BENAR", note: "Bacaan doa keluar rumah tepat." }
+                ]
+            },
+
+            // ---------------------------------------------------------------------
+            // KARTU FINAL #03 — Penentuan Juara (Paket Mahkota - Tie Breaker)
+            // ---------------------------------------------------------------------
+            {
+                id: 10,
+                stage: "BABAK FINAL",
+                title: "Kartu Final #03 — Paket Mahkota",
+                questions: [
+                    { m: "PAI", q: "Iman kepada kitab-kitab Allah adalah Rukun Iman yang ketiga.", a: "BENAR", note: "1. Allah, 2. Malaikat, 3. Kitab." },
+                    { m: "P2", q: "Jumlah seluruh bulu pada leher Burung Garuda adalah 45 helai.", a: "BENAR", note: "45 helai bulu leher melambangkan tahun 1945." },
+                    { m: "MTK", q: "Hasil dari 15 + 15 - 10 adalah 20.", a: "BENAR", note: "15 + 15 = 30, dikurangi 10 = 20." },
+                    { m: "B. INDO", q: "Kata 'perpustakaan' memiliki 5 suku kata: per-pus-ta-ka-an.", a: "BENAR", note: "per - pus - ta - ka - an (5 suku kata)." },
+                    { m: "PAI", q: "Salat sunah yang dikerjakan pada malam hari di bulan Ramadan disebut salat Tarawih.", a: "BENAR", note: "Salat Tarawih khusus di bulan Ramadan." },
+                    { m: "P2", q: "Warna dasar perisai pada simbol sila ke-1 (Bintang) adalah warna hitam.", a: "BENAR", note: "Bintang emas di atas perisai hitam." },
+                    { m: "MTK", q: "Jika Ibu membeli 2 kantong apel dan setiap kantong berisi 6 apel, maka jumlah seluruh apel adalah 12.", a: "BENAR", note: "6 + 6 = 12 apel." },
+                    { m: "B. INDO", q: "Pada kalimat 'Kapan ayah pulang dari kantor.', tanda baca di akhir kalimat tersebut sudah benar.", a: "SALAH", note: "Seharusnya memakai tanda tanya (?) bukan titik (.)." },
+                    { m: "PAI", q: "As-Salam artinya Allah Maha Pemberi Keselamatan.", a: "BENAR", note: "As-Salam = Maha Pemberi Keselamatan/Kesejahteraan." },
+                    { m: "P2", q: "Hak adalah segala sesuatu yang harus kita kerjakan terlebih dahulu sebelum menerima kewajiban.", a: "SALAH", note: "Terbalik: Kewajiban harus dikerjakan dulu sebelum menuntut hak." },
+                    { m: "MTK", q: "1 jam sama dengan 60 menit.", a: "BENAR", note: "1 jam = 60 menit." },
+                    { m: "B. INDO", q: "Lawan kata dari 'panjang' adalah 'pendek'.", a: "BENAR", note: "Antonim panjang adalah pendek." },
+                    { m: "PAI", q: "Kakek Nabi Muhammad SAW yang merawat beliau setelah ibunya wafat bernama Abdul Muthalib.", a: "BENAR", note: "Abdul Muthalib adalah kakek Nabi Muhammad SAW." },
+                    { m: "P2", q: "Lagu 'Garuda Pancasila' diciptakan oleh Sudharnoto.", a: "BENAR", note: "Pencipta lagu Garuda Pancasila adalah Sudharnoto." },
+                    { m: "MTK", q: "Angka 10 jika ditambah dengan angka 0 hasilnya menjadi 100.", a: "SALAH", note: "10 + 0 = 10." },
+                    { m: "B. INDO", q: "Kata 'sapi' dan 'kambing' adalah nama-nama hewan pemakan daging.", a: "SALAH", note: "Sapi dan kambing adalah hewan pemakan tumbuhan (herbivora)." },
+                    { m: "PAI", q: "Huruf Hijaiyah pertama adalah Alif dan huruf terakhir adalah Ya.", a: "BENAR", note: "Urutan Hijaiyah dari Alif sampai Ya." },
+                    { m: "P2", q: "Membiasakan antre merupakan cerminan sikap tertib dan menghargai hak orang lain.", a: "BENAR", note: "Budaya antre adalah perilaku terpuji." },
+                    { m: "MTK", q: "Urutan nama bulan setelah bulan Oktober adalah bulan Desember.", a: "SALAH", note: "Setelah Oktober adalah November." },
+                    { m: "B. INDO", q: "Tanda hubung (-) digunakan pada penulisan kata ulang seperti 'anak-anak'.", a: "BENAR", note: "Kata ulang ditulis menggunakan tanda hubung (-)." },
+                    { m: "PAI", q: "Malaikat Atid bertugas mencatat amal perbuatan buruk manusia.", a: "BENAR", note: "Atid mencatat amal buruk." },
+                    { m: "P2", q: "Sila kedua Pancasila mengajarkan kita untuk bersikap adil dan menyayangi sesama manusia.", a: "BENAR", note: "Kemanusiaan yang adil dan beradab." },
+                    { m: "MTK", q: "Bilangan loncat 5 setelah 5, 10, 15 adalah 20.", a: "BENAR", note: "5, 10, 15, 20 (+5)." },
+                    { m: "B. INDO", q: "Kata tanya 'Di mana' digunakan untuk menanyakan waktu kejadian.", a: "SALAH", note: "'Di mana' menanyakan tempat; 'Kapan' menanyakan waktu." },
+                    { m: "PAI", q: "Mengakhiri gerakan salat adalah dengan mengucapkan salam sambil menoleh ke kanan terlebih dahulu.", a: "BENAR", note: "Menoleh ke kanan lalu ke kiri saat salam." }
+                ]
+            }
+        ];
+
+        // =========================================================================
+        // STATE APLIKASI
+        // =========================================================================
+        let currentCardIndex = 0;
+        let currentQuestionIndex = 0;
+        let isCommitteeOpen = false;
+        let isDeckSelectorOpen = true; // Mulai di lobi pilihan kartu agar panitia langsung memilih
+        let visitedCards = new Set([0]); // Menandai kartu yang sudah pernah dibuka panitia
+        let timerInterval = null;
+        let timeLeft = 10;
+        let audioCtx = null;
+
+        // =========================================================================
+        // NAVIGASI LOBI PILIHAN KARTU VISUAL (CARD SELECTOR)
+        // =========================================================================
+        function renderDeckCards() {
+            const prelimGrid = document.getElementById("preliminaryCardsGrid");
+            const finalGrid = document.getElementById("finalCardsGrid");
+            prelimGrid.innerHTML = "";
+            finalGrid.innerHTML = "";
+
+            const prelimColors = [
+                { accent: "from-blue-500 to-cyan-400", badge: "bg-blue-500/20 text-blue-300 border-blue-400/40", icon: "fa-rocket" },
+                { accent: "from-emerald-500 to-teal-400", badge: "bg-emerald-500/20 text-emerald-300 border-emerald-400/40", icon: "fa-fire" },
+                { accent: "from-violet-500 to-purple-400", badge: "bg-violet-500/20 text-violet-300 border-violet-400/40", icon: "fa-lightbulb" },
+                { accent: "from-sky-500 to-indigo-400", badge: "bg-sky-500/20 text-sky-300 border-sky-400/40", icon: "fa-bolt" },
+                { accent: "from-rose-500 to-pink-400", badge: "bg-rose-500/20 text-rose-300 border-rose-400/40", icon: "fa-medal" },
+                { accent: "from-teal-500 to-emerald-400", badge: "bg-teal-500/20 text-teal-300 border-teal-400/40", icon: "fa-thumbs-up" },
+                { accent: "from-indigo-500 to-blue-400", badge: "bg-indigo-500/20 text-indigo-300 border-indigo-400/40", icon: "fa-star" }
+            ];
+
+            const finalColors = [
+                { accent: "from-amber-400 via-yellow-300 to-amber-500", icon: "fa-coins", subtitle: "Penentuan Juara 1" },
+                { accent: "from-cyan-300 via-sky-200 to-blue-400", icon: "fa-gem", subtitle: "Penentuan Juara 2" },
+                { accent: "from-yellow-300 via-amber-400 to-orange-400", icon: "fa-crown", subtitle: "Tie-Breaker / Mahkota" }
+            ];
+
+            GAME_CARDS.forEach((card, idx) => {
+                const isFinal = card.stage === "BABAK FINAL";
+                const isSelected = idx === currentCardIndex;
+                const isVisited = visitedCards.has(idx);
+
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.onclick = () => selectCardAndPlay(idx);
+
+                if (!isFinal) {
+                    const style = prelimColors[idx % prelimColors.length];
+                    const parts = card.title.split("—");
+                    const cardCode = parts[0] ? parts[0].trim() : `Kartu #0${idx + 1}`;
+                    const cardName = parts[1] ? parts[1].trim() : card.title;
+
+                    btn.className = `deck-card text-left rounded-2xl p-4 bg-slate-800/90 hover:bg-slate-800 border-2 ${
+                        isSelected ? "border-amber-400 ring-2 ring-amber-400/40 shadow-lg shadow-amber-500/10" : "border-slate-700 hover:border-blue-400"
+                    } flex flex-col justify-between gap-3 cursor-pointer relative overflow-hidden`;
+
+                    btn.innerHTML = `
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="w-11 h-11 rounded-xl bg-gradient-to-br ${style.accent} text-slate-950 flex items-center justify-center text-lg font-bold shadow-md shrink-0">
+                                <i class="fa-solid ${style.icon}"></i>
+                            </div>
+                            <div class="flex flex-col items-end gap-1">
+                                ${isSelected 
+                                    ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-400 text-slate-950">AKTIF</span>`
+                                    : isVisited 
+                                        ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40"><i class="fa-solid fa-check mr-1"></i>Dibuka</span>`
+                                        : `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-700 text-slate-300">Siap</span>`
+                                }
+                            </div>
+                        </div>
+
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-blue-300">${cardCode}</span>
+                            <h4 class="font-game text-lg sm:text-xl font-bold text-white leading-tight mt-0.5">${cardName}</h4>
+                        </div>
+
+                        <div class="pt-2.5 border-t border-slate-700/80 flex items-center justify-between text-xs font-semibold text-slate-300">
+                            <span><i class="fa-solid fa-list-check text-blue-400 mr-1"></i> ${card.questions.length} Soal</span>
+                            <span class="text-amber-300 group-hover:translate-x-1 transition">Mainkan <i class="fa-solid fa-circle-play ml-0.5"></i></span>
+                        </div>
+                    `;
+                    prelimGrid.appendChild(btn);
+                } else {
+                    const fIdx = idx - 7;
+                    const fStyle = finalColors[fIdx % finalColors.length];
+                    const parts = card.title.split("—");
+                    const cardCode = parts[0] ? parts[0].trim() : `Kartu Final #0${fIdx + 1}`;
+                    const cardName = parts[1] ? parts[1].trim() : card.title;
+
+                    btn.className = `deck-card text-left rounded-2xl p-5 bg-gradient-to-b from-slate-800/95 to-slate-900 border-2 ${
+                        isSelected ? "border-yellow-300 ring-4 ring-amber-400/30 shadow-xl shadow-amber-500/20" : "border-amber-500/50 hover:border-yellow-300"
+                    } flex flex-col justify-between gap-4 cursor-pointer relative overflow-hidden`;
+
+                    btn.innerHTML = `
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${fStyle.accent} text-slate-950 flex items-center justify-center text-xl font-bold shadow-lg shrink-0">
+                                <i class="fa-solid ${fStyle.icon}"></i>
+                            </div>
+                            <div class="flex flex-col items-end gap-1">
+                                ${isSelected 
+                                    ? `<span class="px-3 py-0.5 rounded-full text-xs font-bold bg-yellow-300 text-slate-950 shadow">SEDANG AKTIF</span>`
+                                    : `<span class="px-3 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-400/40">FINAL</span>`
+                                }
+                            </div>
+                        </div>
+
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-amber-300">${cardCode}</span>
+                            <h4 class="font-game text-xl sm:text-2xl font-bold text-white leading-tight mt-0.5">${cardName}</h4>
+                            <p class="text-xs text-amber-200/75 mt-1">${fStyle.subtitle}</p>
+                        </div>
+
+                        <div class="pt-3 border-t border-amber-500/25 flex items-center justify-between text-xs font-bold">
+                            <span class="text-amber-200"><i class="fa-solid fa-star text-yellow-400 mr-1"></i> ${card.questions.length} Soal Penentu</span>
+                            <span class="px-3 py-1 rounded-lg bg-amber-400 text-slate-950">Pilih Kartu <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                        </div>
+                    `;
+                    finalGrid.appendChild(btn);
+                }
+            });
+        }
+
+        function openDeckSelector() {
+            isDeckSelectorOpen = true;
+            renderDeckCards();
+            document.getElementById("deckSelectorView").classList.remove("hidden");
+            document.getElementById("gamePlayView").classList.add("hidden");
+            document.getElementById("committeeSection").classList.add("hidden");
+            document.getElementById("btnDeckMenuText").textContent = "Tutup Daftar Kartu";
+        }
+
+        function closeDeckSelector() {
+            isDeckSelectorOpen = false;
+            document.getElementById("deckSelectorView").classList.add("hidden");
+            document.getElementById("gamePlayView").classList.remove("hidden");
+            document.getElementById("committeeSection").classList.remove("hidden");
+            document.getElementById("btnDeckMenuText").textContent = "Pilih Kartu Soal (10)";
+            renderQuestion();
+        }
+
+        function toggleDeckSelector() {
+            if (isDeckSelectorOpen) {
+                closeDeckSelector();
+            } else {
+                openDeckSelector();
+            }
+        }
+
+        function selectCardAndPlay(index) {
+            resetTimer();
+            currentCardIndex = parseInt(index, 10);
+            currentQuestionIndex = 0;
+            visitedCards.add(currentCardIndex);
+            playNextSound();
+            closeDeckSelector();
+        }
+
+        // =========================================================================
+        // WEB AUDIO API (EFEK SUARA GAME SHOW TANPA FILE EKSTERNAL)
+        // =========================================================================
+        function playTone(freq, type = 'sine', duration = 0.15, vol = 0.2) {
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch (e) {
+                console.warn("Audio tidak didukung:", e);
+            }
+        }
+
+        function playTickSound(isUrgent = false) {
+            if (isUrgent) {
+                playTone(880, 'triangle', 0.12, 0.25);
+            } else {
+                playTone(520, 'sine', 0.08, 0.15);
+            }
+        }
+
+        function playTimeUpSound() {
+            playTone(300, 'sawtooth', 0.25, 0.3);
+            setTimeout(() => playTone(220, 'sawtooth', 0.45, 0.3), 180);
+        }
+
+        function playNextSound() {
+            playTone(600, 'sine', 0.08, 0.15);
+            setTimeout(() => playTone(800, 'sine', 0.12, 0.15), 70);
+        }
+
+        // =========================================================================
+        // LOGIKA RENDER & NAVIGASI SOAL
+        // =========================================================================
+        function getSubjectStyle(mapel) {
+            switch (mapel) {
+                case "PAI":
+                    return { bg: "bg-emerald-600", icon: "fa-mosque", label: "PAI (Agama Islam)" };
+                case "P2":
+                    return { bg: "bg-rose-600", icon: "fa-shield-halved", label: "P2 (Pancasila)" };
+                case "MTK":
+                    return { bg: "bg-blue-600", icon: "fa-calculator", label: "MTK (Matematika)" };
+                case "B. INDO":
+                    return { bg: "bg-amber-500 text-slate-950", icon: "fa-book-open", label: "B. INDONESIA" };
+                default:
+                    return { bg: "bg-purple-600", icon: "fa-star", label: mapel };
+            }
+        }
+
+        function renderQuestion() {
+            const card = GAME_CARDS[currentCardIndex];
+            const item = card.questions[currentQuestionIndex];
+            const subj = getSubjectStyle(item.m);
+
+            // Update Stage & Title
+            const stageBadge = document.getElementById("stageBadge");
+            stageBadge.textContent = card.stage;
+            if (card.stage === "BABAK FINAL") {
+                stageBadge.className = "px-3 py-1 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider bg-gradient-to-r from-amber-400 to-yellow-500 text-slate-950 shadow";
+            } else {
+                stageBadge.className = "px-3 py-1 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider bg-blue-600 text-white shadow";
+            }
+
+            document.getElementById("cardTitleLabel").textContent = card.title;
+            document.getElementById("headerActiveDeckName").textContent = card.title;
+            document.getElementById("currentQNum").textContent = currentQuestionIndex + 1;
+
+            // Update Badge Mapel
+            const subjectBadge = document.getElementById("subjectBadge");
+            subjectBadge.className = `font-game px-4 py-1.5 rounded-full text-sm sm:text-base font-bold text-white shadow-md flex items-center gap-2 ${subj.bg}`;
+            subjectBadge.innerHTML = `<i class="fa-solid ${subj.icon}"></i> <span>${subj.label}</span>`;
+
+            // Animasi Pop halus saat ganti soal
+            const qCard = document.getElementById("questionCard");
+            qCard.style.transform = "scale(0.98)";
+            setTimeout(() => {
+                qCard.style.transform = "scale(1)";
+            }, 120);
+
+            // Update Teks Soal
+            document.getElementById("questionText").textContent = `"${item.q}"`;
+
+            // Update Tombol Prev/Next
+            document.getElementById("btnPrev").disabled = currentQuestionIndex === 0;
+            document.getElementById("btnNext").disabled = currentQuestionIndex === card.questions.length - 1;
+
+            // Update Panel Panitia
+            document.getElementById("ansQNum").textContent = currentQuestionIndex + 1;
+            const ansBadge = document.getElementById("answerBadge");
+            ansBadge.textContent = item.a;
+            if (item.a === "BENAR") {
+                ansBadge.className = "font-game text-xl sm:text-2xl font-bold px-6 py-1.5 rounded-xl bg-emerald-500 text-slate-950 shadow-lg";
+            } else {
+                ansBadge.className = "font-game text-xl sm:text-2xl font-bold px-6 py-1.5 rounded-xl bg-rose-500 text-white shadow-lg";
+            }
+            document.getElementById("noteText").textContent = item.note;
+
+            // Render Grid Navigasi Cepat 1-25
+            renderQuickNav();
+        }
+
+        function renderQuickNav() {
+            const grid = document.getElementById("quickNavGrid");
+            const card = GAME_CARDS[currentCardIndex];
+            grid.innerHTML = "";
+
+            card.questions.forEach((q, idx) => {
+                const btn = document.createElement("button");
+                const isActive = idx === currentQuestionIndex;
+                const isBenar = q.a === "BENAR";
+
+                btn.textContent = idx + 1;
+                btn.onclick = () => {
+                    resetTimer();
+                    currentQuestionIndex = idx;
+                    playNextSound();
+                    renderQuestion();
+                };
+
+                let baseClass = "py-1.5 rounded-lg font-game text-xs font-bold transition cursor-pointer border ";
+                if (isActive) {
+                    baseClass += "bg-amber-400 text-slate-950 border-white scale-110 shadow-md";
+                } else if (isBenar) {
+                    baseClass += "bg-emerald-950/70 text-emerald-300 border-emerald-700/60 hover:bg-emerald-800";
+                } else {
+                    baseClass += "bg-rose-950/70 text-rose-300 border-rose-700/60 hover:bg-rose-800";
+                }
+                btn.className = baseClass;
+                grid.appendChild(btn);
+            });
+        }
+
+        function selectCard(index) {
+            selectCardAndPlay(index);
+        }
+
+        function nextQuestion() {
+            const card = GAME_CARDS[currentCardIndex];
+            if (currentQuestionIndex < card.questions.length - 1) {
+                resetTimer();
+                currentQuestionIndex++;
+                playNextSound();
+                renderQuestion();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                resetTimer();
+                currentQuestionIndex--;
+                playNextSound();
+                renderQuestion();
+            }
+        }
+
+        function randomQuestion() {
+            const card = GAME_CARDS[currentCardIndex];
+            let nextIdx = currentQuestionIndex;
+            while (nextIdx === currentQuestionIndex && card.questions.length > 1) {
+                nextIdx = Math.floor(Math.random() * card.questions.length);
+            }
+            resetTimer();
+            currentQuestionIndex = nextIdx;
+            playNextSound();
+            renderQuestion();
+        }
+
+        // =========================================================================
+        // LOGIKA TIMER HITUNG MUNDUR (10 DETIK)
+        // =========================================================================
+        function updateTimerUI() {
+            const display = document.getElementById("timerDisplay");
+            display.textContent = `${timeLeft}s`;
+
+            if (timeLeft <= 3 && timeLeft > 0) {
+                display.className = "font-game text-2xl sm:text-3xl font-bold px-4 py-1 rounded-xl bg-rose-950 border-2 border-rose-500 text-rose-400 min-w-[85px] text-center pulse-warning";
+            } else if (timeLeft === 0) {
+                display.textContent = "HABIS!";
+                display.className = "font-game text-xl sm:text-2xl font-bold px-4 py-1.5 rounded-xl bg-rose-600 border-2 border-white text-white min-w-[85px] text-center";
+            } else {
+                display.className = "font-game text-2xl sm:text-3xl font-bold px-4 py-1 rounded-xl bg-slate-800 border-2 border-slate-600 text-emerald-400 min-w-[85px] text-center";
+            }
+        }
+
+        function startTimer() {
+            if (timerInterval) return; // Sudah berjalan
+            if (timeLeft === 0) {
+                timeLeft = 10;
+            }
+            playTickSound(false);
+            updateTimerUI();
+
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerUI();
+
+                if (timeLeft > 3) {
+                    playTickSound(false);
+                } else if (timeLeft > 0) {
+                    playTickSound(true);
+                } else {
+                    clearInterval(timerInterval);
+                    timerInterval = null;
+                    playTimeUpSound();
+                }
+            }, 1000);
+        }
+
+        function resetTimer() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+            timeLeft = 10;
+            updateTimerUI();
+        }
+
+        // =========================================================================
+        // TOGGLE PANEL KUNCI JAWABAN PANITIA
+        // =========================================================================
+        function toggleCommitteePanel() {
+            isCommitteeOpen = !isCommitteeOpen;
+            const content = document.getElementById("committeeContent");
+            const eyeIcon = document.getElementById("eyeIcon");
+            const toggleText = document.getElementById("toggleText");
+            const btn = document.getElementById("btnToggleAnswer");
+
+            if (isCommitteeOpen) {
+                content.classList.remove("hidden");
+                eyeIcon.className = "fa-solid fa-eye-slash";
+                toggleText.textContent = "Sembunyikan Jawaban Panitia";
+                btn.className = "btn-3d bg-slate-700 hover:bg-slate-600 text-amber-300 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl flex items-center gap-2 cursor-pointer";
+            } else {
+                content.classList.add("hidden");
+                eyeIcon.className = "fa-solid fa-eye";
+                toggleText.textContent = "Tampilkan Jawaban Panitia";
+                btn.className = "btn-3d bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl flex items-center gap-2 cursor-pointer";
+            }
+        }
+
+        // Shortcut Keyboard untuk Panitia / Operator (Panah Kiri/Kanan & Spasi untuk Timer)
+        document.addEventListener("keydown", (e) => {
+            if (isDeckSelectorOpen) return;
+            if (e.key === "ArrowRight") nextQuestion();
+            if (e.key === "ArrowLeft") prevQuestion();
+            if (e.code === "Space") {
+                e.preventDefault();
+                if (timerInterval) resetTimer();
+                else startTimer();
+            }
+        });
+
+        // Inisialisasi awal saat halaman dimuat
+        window.onload = function () {
+            renderDeckCards();
+            renderQuestion();
+        };
+    </script>
+</body>
+</html>
